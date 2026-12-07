@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="554.0" prefWidth="716.0" style="-fx-background-color: #E0F4FF;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.testvisualcoworkingnodoone.main_controller.ControlMain">
+   <children>
+      <TableView fx:id="tblVista" layoutX="26.0" layoutY="60.0" prefHeight="376.0" prefWidth="594.0" style="-fx-background-color: #A8E0FF; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="96.0" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-control-inner-background: rgba(255, 255, 255, 0.90); -fx-control-inner-background-alt: rgba(224, 244, 255, 0.65); -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;" text="Id" />
+            <TableColumn fx:id="colTipoOficina" prefWidth="133.0" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-control-inner-background: rgba(255, 255, 255, 0.90); -fx-control-inner-background-alt: rgba(224, 244, 255, 0.65); -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;" text="Tipo de oficina" />
+            <TableColumn fx:id="colCliente" prefWidth="129.0" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-control-inner-background: rgba(255, 255, 255, 0.90); -fx-control-inner-background-alt: rgba(224, 244, 255, 0.65); -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;" text="Cliente" />
+            <TableColumn fx:id="colEstado" prefWidth="110.0" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-control-inner-background: rgba(255, 255, 255, 0.90); -fx-control-inner-background-alt: rgba(224, 244, 255, 0.65); -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;" text="Estado" />
+            <TableColumn fx:id="colPrecioTtoal" prefWidth="122.0" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-control-inner-background: rgba(255, 255, 255, 0.90); -fx-control-inner-background-alt: rgba(224, 244, 255, 0.65); -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;" text="Precio total" />
+         </columns>
+      </TableView>
+
+      <Label layoutX="26.0" layoutY="463.0" prefHeight="22.0" prefWidth="130.0" text="Buscador de datos :" textAlignment="CENTER">
+         <font>
+            <Font name="Berlin Sans FB" size="14.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtBuscador" layoutX="145.0" layoutY="461.0" prefHeight="26.0" prefWidth="264.0" promptText="Busque sus datos aqui" style="-fx-background-color: #F8FCFF; -fx-border-color: #29B6F6; -fx-border-width: 1.5; -fx-border-radius: 20; -fx-background-radius: 20; -fx-text-fill: #0D47A1; -fx-prompt-text-fill: #64B5F6; -fx-padding: 6 15 6 15;">
+         <font>
+            <Font name="Arial Bold" size="10.0" />
+         </font>
+      </TextField>
+
+      <Button fx:id="bttnAgregar" layoutX="469.0" layoutY="443.0" mnemonicParsing="false" style="-fx-background-color: #B3E5FC; -fx-border-color: #0288D1; -fx-border-width: 1.5; -fx-border-radius: 20; -fx-background-radius: 20; -fx-text-fill: #0A2540; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-cursor: hand;" text="Agregar" />
+      <Button fx:id="bttnEditar" layoutX="574.0" layoutY="445.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="85.0" style="-fx-background-color: #B3E5FC; -fx-border-color: #0288D1; -fx-border-width: 1.5; -fx-border-radius: 20; -fx-background-radius: 20; -fx-text-fill: #0A2540; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-cursor: hand;" text="Editar" />
+      <Button fx:id="bttnEliminar" layoutX="525.0" layoutY="497.0" mnemonicParsing="false" style="-fx-background-color: #0277BD; -fx-border-color: #29B6F6; -fx-border-width: 1.5; -fx-border-radius: 20; -fx-background-radius: 20; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-cursor: hand;" text="Eliminar" />
+
+      <Label fx:id="lblMensajeCoworking" layoutX="13.0" layoutY="523.0" prefHeight="20.0" prefWidth="473.0">
+         <font>
+            <Font name="Arial Narrow Bold Italic" size="17.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

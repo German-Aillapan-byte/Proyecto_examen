@@ -1,0 +1,30 @@
+# Archivos compilados de Java y Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Configuración local de IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Configuración de otros IDEs (VS Code / NetBeans / Eclipse)
+.vscode/
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+build/
+.settings/
+.project
+.classpath
+
+# Archivos del sistema operativo (Windows / macOS)
+Thumbs.db
+Desktop.ini
+.DS_Store
