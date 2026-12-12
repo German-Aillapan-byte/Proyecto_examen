@@ -33,10 +33,8 @@ public enum EstadoContrato {
     }
 
     //Es el que permite cambiar y reconocer lo que alguien puede avanzar con el seguimiento
-
-
     public boolean puedeAvanzarA(EstadoContrato nuevoEstado) {
-        if (nuevoEstado == null) {
+        if (nuevoEstado == null || this == TERMINADO) {
             return false;
         }
         if (this == nuevoEstado) {
@@ -44,6 +42,4 @@ public enum EstadoContrato {
         }
         return this.siguienteEstado() == nuevoEstado;
     }
-
-
 }

@@ -30,7 +30,7 @@ public class SalaReunion extends ContratoEspacio {
     //Se valida las horas con el tiempo estimado predeterminado y que no se rompa colocando numeros no correspondientes
     public void setHorasReunion(int horasReunion) {
         if (horasReunion < 1 || horasReunion > 10) {
-            throw new IllegalArgumentException("Error: no se puede colocar un número menor o mayor de 1 a 10.");
+            throw new IllegalArgumentException("Error campo Hora de reunion : no se puede colocar un número menor o mayor de 1 a 10.");
         }
         this.horasReunion = horasReunion;
     }
@@ -38,13 +38,13 @@ public class SalaReunion extends ContratoEspacio {
     //Validamos que no se coloquen letras dentro del texto
     public void setHorasReunionDesdeTexto(String textoHoras) {
         if (textoHoras == null || textoHoras.trim().isEmpty()) {
-            throw new IllegalArgumentException("Error: no se puede escribir letras.");
+            throw new IllegalArgumentException("Error campo Hora de reunion : no se puede escribir letras.");
         }
         try {
             int valor = Integer.parseInt(textoHoras.trim());
             setHorasReunion(valor);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Error: no se puede escribir letras.");
+            throw new IllegalArgumentException("Error campo Hora de reunion : no se puede escribir letras.");
         }
     }
 

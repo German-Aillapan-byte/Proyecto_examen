@@ -26,7 +26,7 @@ public class PuestoFlexible extends ContratoEspacio implements FacturableMensual
     //Se valida para calcular el dia
     public void setDiaAlMes(int diaAlMes) {
         if (diaAlMes < 1 || diaAlMes > 22) {
-            throw new IllegalArgumentException("Error: no se puede colocar un número menor o mayor de 1 a 22.");
+            throw new IllegalArgumentException("Error campo Dia al mes: No se puede colocar un número menor o mayor de 1 a 22.");
         }
         this.diaAlMes = diaAlMes;
     }
@@ -34,13 +34,13 @@ public class PuestoFlexible extends ContratoEspacio implements FacturableMensual
     //Validamos que no se coloque letras dentro del texto
     public void setDiaAlMesDesdeTexto(String textoDias) {
         if (textoDias == null || textoDias.trim().isEmpty()) {
-            throw new IllegalArgumentException("Error: no se puede escribir letras.");
+            throw new IllegalArgumentException("Error campo Dia al mes : No se puede escribir letras.");
         }
         try {
             int valor = Integer.parseInt(textoDias.trim());
             setDiaAlMes(valor);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Error: no se puede escribir letras.");
+            throw new IllegalArgumentException("Error campo Dia al mes : no se puede escribir letras.");
         }
     }
 

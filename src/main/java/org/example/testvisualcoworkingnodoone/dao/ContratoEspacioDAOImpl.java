@@ -11,13 +11,16 @@ public class ContratoEspacioDAOImpl implements ContratoEspacioDAO {
 
     private static final String SQL_OBTENER_TODOS = "SELECT c.id_contrato, c.fecha_inicio, c.piso, " +
             "c.factura_empresa, c.estado_contrato, c.tipo, c.dia_al_mes, c.casillero, c.por_persona, " +
-            "c.incluidas_al_mes, c.horas_reunion, c.servicio_cafe, cl.id_cliente, cl.nombre, cl.correo " +
+            "c.incluidas_al_mes, c.horas_reunion, c.servicio_cafe, cl.id_cliente, cl.rut_cliente, cl.nombre, cl.correo " +
             " FROM contrato_espacio c" +
             " JOIN cliente cl ON cl.id_cliente = c.id_cliente" +
             " ORDER BY c.id_contrato";
 
-
     private static final String SQL_BUSCAR_ESTADO = "SELECT estado_contrato FROM contrato_espacio WHERE id_contrato = ?";
+
+    private static final String SQL_INSERTAR_CLIENTE = "INSERT INTO cliente (rut_cliente, nombre, correo) VALUES (?, ?, ?)";
+
+    private static final String SQL_ACTUALIZAR_CLIENTE = "UPDATE cliente SET rut_cliente = ?, nombre = ?, correo = ? WHERE id_cliente = ?";
 
     private static final String SQL_INSERTAR = "INSERT INTO contrato_espacio (fecha_inicio, piso, factura_empresa, estado_contrato, " +
             "id_cliente, tipo, dia_al_mes, casillero, por_persona, incluidas_al_mes, horas_reunion, servicio_cafe, id_contrato) " +
@@ -43,66 +46,103 @@ public class ContratoEspacioDAOImpl implements ContratoEspacioDAO {
             }
             return contratos;
         } catch (SQLException e) {
-            throw new PersistenciaException("No se pudieron cargar los contratos.", e);
+            throw new PersistenciaException("No se pudieron cargar los contratos: " + e.getMessage(), e);
         } catch (IllegalArgumentException e) {
-
             throw new PersistenciaException("Error de integridad en los datos guardados de un contrato: " + e.getMessage(), e);
         }
     }
 
     @Override
     public void insertar(ContratoEspacio contrato) throws PersistenciaException {
-
         if (contrato == null) {
             throw new PersistenciaException("El contrato a insertar no puede ser nulo.");
         }
 
-        try (Connection conexion = Conexion.getConnection();
-             PreparedStatement consulta = conexion.prepareStatement(SQL_INSERTAR)) {
+        try (Connection conexion = Conexion.getConnection()) {
+            conexion.setAutoCommit(false);
 
+            try {
+                // 1. Insertamos el cliente con su RUT si aún no tiene id_cliente generado en MySQL
+                if (contrato.getCliente().getId_cliente() <= 0) {
+                    try (PreparedStatement psCliente = conexion.prepareStatement(
+                            SQL_INSERTAR_CLIENTE, Statement.RETURN_GENERATED_KEYS)) {
+                        psCliente.setString(1, contrato.getCliente().getRutCliente());
+                        psCliente.setString(2, contrato.getCliente().getNombre());
+                        psCliente.setString(3, contrato.getCliente().getCorreo());
+                        psCliente.executeUpdate();
 
-            completarParametrosComunes(consulta, contrato);
-            consulta.setString(13, contrato.getIdContrato());
-            consulta.executeUpdate();
+                        try (ResultSet keys = psCliente.getGeneratedKeys()) {
+                            if (keys.next()) {
+                                contrato.getCliente().setId_cliente(keys.getInt(1));
+                            } else {
+                                throw new SQLException("No se pudo obtener el id_cliente generado.");
+                            }
+                        }
+                    }
+                }
+
+                // 2. Insertamos el contrato ya enlazado con el id_cliente real
+                try (PreparedStatement consulta = conexion.prepareStatement(SQL_INSERTAR)) {
+                    completarParametrosComunes(consulta, contrato);
+                    consulta.setString(13, contrato.getIdContrato());
+                    consulta.executeUpdate();
+                }
+
+                conexion.commit();
+            } catch (Exception e) {
+                conexion.rollback();
+                throw e;
+            }
         } catch (SQLIntegrityConstraintViolationException e) {
-
             throw new PersistenciaException("No se pudo insertar: el ID de contrato ya existe o el cliente asociado no es válido.", e);
         } catch (SQLException e) {
-            throw new PersistenciaException("No se pudo insertar el contrato.", e);
+            throw new PersistenciaException("No se pudo insertar el contrato: " + e.getMessage(), e);
         }
     }
 
     @Override
     public void actualizar(ContratoEspacio contratoEspacio) throws PersistenciaException {
-
         if (contratoEspacio == null) {
             throw new PersistenciaException("El contrato a actualizar no puede ser nulo.");
         }
 
         try (Connection conexion = Conexion.getConnection()) {
+            conexion.setAutoCommit(false);
 
-            verificarNoTerminado(conexion, contratoEspacio.getIdContrato());
+            try {
+                verificarNoTerminado(conexion, contratoEspacio.getIdContrato());
 
-            try (PreparedStatement consulta = conexion.prepareStatement(SQL_ACTUALIZAR)) {
+                try (PreparedStatement psCliente = conexion.prepareStatement(SQL_ACTUALIZAR_CLIENTE)) {
+                    psCliente.setString(1, contratoEspacio.getCliente().getRutCliente());
+                    psCliente.setString(2, contratoEspacio.getCliente().getNombre());
+                    psCliente.setString(3, contratoEspacio.getCliente().getCorreo());
+                    psCliente.setInt(4, contratoEspacio.getCliente().getId_cliente());
+                    psCliente.executeUpdate();
+                }
 
-                completarParametrosComunes(consulta, contratoEspacio);
-                consulta.setString(13, contratoEspacio.getIdContrato());
-                consulta.executeUpdate();
+                try (PreparedStatement consulta = conexion.prepareStatement(SQL_ACTUALIZAR)) {
+                    completarParametrosComunes(consulta, contratoEspacio);
+                    consulta.setString(13, contratoEspacio.getIdContrato());
+                    consulta.executeUpdate();
+                }
+
+                conexion.commit();
+            } catch (Exception e) {
+                conexion.rollback();
+                throw e;
             }
         } catch (SQLException e) {
-            throw new PersistenciaException("No se pudo actualizar el contrato.", e);
+            throw new PersistenciaException("No se pudo actualizar el contrato: " + e.getMessage(), e);
         }
     }
 
     @Override
     public void eliminar(String idContrato) throws PersistenciaException {
-
         if (idContrato == null || idContrato.isBlank()) {
             throw new PersistenciaException("Debe indicar un ID de contrato válido para eliminar.");
         }
 
         try (Connection conexion = Conexion.getConnection()) {
-
             verificarNoTerminado(conexion, idContrato);
 
             try (PreparedStatement consulta = conexion.prepareStatement(SQL_ELIMINAR)) {
@@ -110,10 +150,9 @@ public class ContratoEspacioDAOImpl implements ContratoEspacioDAO {
                 consulta.executeUpdate();
             }
         } catch (SQLException e) {
-            throw new PersistenciaException("No se pudo eliminar el contrato.", e);
+            throw new PersistenciaException("No se pudo eliminar el contrato: " + e.getMessage(), e);
         }
     }
-
 
     private void verificarNoTerminado(Connection conexion, String idContrato)
             throws SQLException, PersistenciaException {
@@ -130,7 +169,6 @@ public class ContratoEspacioDAOImpl implements ContratoEspacioDAO {
             }
         }
     }
-
 
     private void completarParametrosComunes(PreparedStatement consulta, ContratoEspacio contrato)
             throws SQLException {
@@ -170,9 +208,9 @@ public class ContratoEspacioDAOImpl implements ContratoEspacioDAO {
                 fila.getString("nombre"),
                 fila.getString("correo")
         );
+        cliente.setRutCliente(fila.getString("rut_cliente"));
 
         ContratoEspacio contrato;
-
 
         switch (fila.getString("tipo")) {
             case "F" -> {
@@ -203,7 +241,6 @@ public class ContratoEspacioDAOImpl implements ContratoEspacioDAO {
         contrato.setCliente(cliente);
 
         EstadoContrato estadoGuardado = EstadoContrato.valueOf(fila.getString("estado_contrato"));
-
 
         while (contrato.getEstadoContrato() != estadoGuardado
                 && contrato.getEstadoContrato() != EstadoContrato.TERMINADO) {

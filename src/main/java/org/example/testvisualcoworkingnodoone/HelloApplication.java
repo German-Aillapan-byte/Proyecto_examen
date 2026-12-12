@@ -1,3 +1,5 @@
+//Se activara la aplicacion
+
 package org.example.testvisualcoworkingnodoone;
 
 import javafx.application.Application;
@@ -7,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public class HelloApplication extends Application {
     @Override
@@ -18,6 +21,9 @@ public class HelloApplication extends Application {
 
         // Sin ancho/alto fijos: se adapta al tamaño exacto del FXML
         Scene scene = new Scene(root);
+        scene.getStylesheets().add(
+                Objects.requireNonNull(HelloApplication.class.getResource("estilos.css")).toExternalForm()
+        );
 
         stage.setTitle("Coworking Nodo");
         stage.setScene(scene);

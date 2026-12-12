@@ -16,7 +16,7 @@
 
 <AnchorPane prefHeight="725.0" prefWidth="990.0" style="-fx-background-color: #E0F4FF; -fx-border-color: #000;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.testvisualcoworkingnodoone.main_controller.CrudController">
    <children>
-      <!-- Barra superior decorativa y título -->
+
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#5592cc94" height="30.0" layoutX="-10.0" layoutY="-1.0" stroke="BLACK" strokeType="INSIDE" width="1002.0" />
       <Circle fill="#5c88b194" layoutX="31.0" layoutY="15.0" radius="7.0" stroke="BLACK" strokeType="INSIDE" />
       <Circle fill="#5c88b194" layoutX="57.0" layoutY="15.0" radius="7.0" stroke="BLACK" strokeType="INSIDE" />
@@ -27,7 +27,7 @@
          </font>
       </Label>
 
-      <!-- SECCIÓN 1: Datos del cliente -->
+
       <Label layoutX="24.0" layoutY="42.0" text="Datos del cliente">
          <font>
             <Font name="Arial Narrow Bold" size="17.0" />
@@ -56,7 +56,7 @@
       </Label>
       <TextField fx:id="txtCorreoElectronico" layoutX="112.0" layoutY="161.0" prefHeight="32.0" prefWidth="372.0" promptText="Escriba su correo electronico  Ej: bowliiOunly@gmail.com" style="-fx-background-color: #F8FCFF; -fx-border-color: #29B6F6; -fx-border-width: 1.5; -fx-border-radius: 20; -fx-background-radius: 20; -fx-text-fill: #0D47A1; -fx-prompt-text-fill: #64B5F6; -fx-padding: 6 15 6 15;" />
 
-      <!-- SECCIÓN 2: Datos del contrato -->
+
       <Label layoutX="17.0" layoutY="226.0" text="Datos del contrato">
          <font>
             <Font name="Arial Narrow Bold" size="17.0" />
@@ -130,16 +130,15 @@
          </font>
       </RadioButton>
 
-      <!-- Botones y mensajes -->
-      <Button fx:id="bttnGuardar" layoutX="45.0" layoutY="535.0" mnemonicParsing="false" style="-fx-background-color: #B3E5FC; -fx-border-color: #0288D1; -fx-border-width: 1.5; -fx-border-radius: 20; -fx-background-radius: 20; -fx-text-fill: #0A2540; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-cursor: hand;" text="Guardar" />
-      <Button fx:id="bttnCancelar" layoutX="141.0" layoutY="535.0" mnemonicParsing="false" style="-fx-background-color: #0277BD; -fx-border-color: #29B6F6; -fx-border-width: 1.5; -fx-border-radius: 20; -fx-background-radius: 20; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-cursor: hand;" text="Cancelar" />
+
+      <Button fx:id="bttnGuardar" layoutX="45.0" layoutY="535.0" mnemonicParsing="false" onAction="#onGuardar" style="-fx-background-color: #B3E5FC; -fx-border-color: #0288D1; -fx-border-width: 1.5; -fx-border-radius: 20; -fx-background-radius: 20; -fx-text-fill: #0A2540; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-cursor: hand;" text="Guardar" />
+      <Button fx:id="bttnCancelar" layoutX="141.0" layoutY="535.0" mnemonicParsing="false" onAction="#onCancelar" style="-fx-background-color: #0277BD; -fx-border-color: #29B6F6; -fx-border-width: 1.5; -fx-border-radius: 20; -fx-background-radius: 20; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-cursor: hand;" text="Cancelar" />
       <Label fx:id="lblMensajeFormulario" layoutX="13.0" layoutY="684.0" prefHeight="26.0" prefWidth="624.0">
          <font>
             <Font name="System Bold Italic" size="14.0" />
          </font>
       </Label>
 
-      <!-- SECCIÓN 3: Selector de espacio -->
       <Label layoutX="523.0" layoutY="101.0" text="Selector de espacio">
          <font>
             <Font name="Arial Narrow Bold" size="17.0" />
@@ -171,7 +170,7 @@
          </font>
       </RadioButton>
 
-      <!-- Tarjeta 1: Elección de detalle -->
+
       <TitledPane fx:id="pnlEleccionDeDetalle" animated="false" layoutX="639.0" layoutY="198.0" prefHeight="134.0" prefWidth="202.0" text="Eleccion de detalle">
          <content>
             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="109.0" prefWidth="201.0" style="-fx-background-color: #E1F5FE; -fx-border-color: #29B6F6; -fx-border-width: 1; -fx-border-radius: 15; -fx-background-radius: 15; -fx-text-fill: #0D47A1; -fx-font-weight: bold; -fx-font-size: 12px;">
@@ -209,7 +208,7 @@
                         <Font name="Arial Black" size="11.0" />
                      </font>
                   </Label>
-                  <CheckBox fx:id="chkSiServicioCafe" layoutX="101.0" layoutY="86.0" mnemonicParsing="false" style="-fx-text-fill: #0D47A1; -fx-font-size: 11px; -fx-cursor: hand;" text="Si">
+                  <CheckBox fx:id="chkSiServicioCafe" layoutX="106.0" layoutY="86.0" mnemonicParsing="false" style="-fx-text-fill: #0D47A1; -fx-font-size: 11px; -fx-cursor: hand;" text="Si">
                      <font>
                         <Font name="Arial Narrow Bold" size="12.0" />
                      </font>
@@ -227,10 +226,10 @@
          </font>
       </TitledPane>
 
-      <!-- Tarjeta 2: Estimación de hora -->
-      <TitledPane animated="false" layoutX="515.0" layoutY="362.0" prefHeight="250.0" prefWidth="450.0" text="Estimacion de hora">
+
+      <TitledPane fx:id="pnlEstimacionHora" animated="false" layoutX="515.0" layoutY="362.0" prefHeight="250.0" prefWidth="450.0" text="Estimacion de hora">
          <content>
-            <AnchorPane fx:id="pnlEstimacionDeHora" minHeight="0.0" minWidth="0.0" prefHeight="224.0" prefWidth="448.0" style="-fx-background-color: #E1F5FE; -fx-border-color: #29B6F6; -fx-border-width: 1; -fx-border-radius: 15; -fx-background-radius: 15; -fx-text-fill: #0D47A1; -fx-font-weight: bold; -fx-font-size: 12px;">
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="224.0" prefWidth="448.0" style="-fx-background-color: #E1F5FE; -fx-border-color: #29B6F6; -fx-border-width: 1; -fx-border-radius: 15; -fx-background-radius: 15; -fx-text-fill: #0D47A1; -fx-font-weight: bold; -fx-font-size: 12px;">
                <children>
                   <Label layoutX="13.0" layoutY="15.0" text="Horarios flexibles">
                      <font>
@@ -263,7 +262,7 @@
                         <Font name="Arial Black" size="11.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="txtHoraDeReunionIncluida" layoutX="271.0" layoutY="132.0" prefHeight="32.0" prefWidth="146.0" promptText="Ingrese desde 0 a 20" style="-fx-background-color: #F8FCFF; -fx-border-color: #29B6F6; -fx-border-width: 1; -fx-border-radius: 15; -fx-background-radius: 15; -fx-text-fill: #0D47A1; -fx-prompt-text-fill: #64B5F6; -fx-padding: 6 15 6 15;" />
+                  <TextField fx:id="txtHoraDeReunionIncluida" layoutX="293.0" layoutY="131.0" prefHeight="32.0" prefWidth="146.0" promptText="Ingrese desde 0 a 20" style="-fx-background-color: #F8FCFF; -fx-border-color: #29B6F6; -fx-border-width: 1; -fx-border-radius: 15; -fx-background-radius: 15; -fx-text-fill: #0D47A1; -fx-prompt-text-fill: #64B5F6; -fx-padding: 6 15 6 15;" />
 
                   <Label layoutX="13.0" layoutY="164.0" text="Sala de reuniones">
                      <font>

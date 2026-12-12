@@ -28,7 +28,7 @@ public class OficinaPrivada extends ContratoEspacio implements FacturableMensual
     //Validamos que los campos sean correctos
     public void setPorPersona(int porPersona) {
         if (porPersona < 1 || porPersona > 10) {
-            throw new IllegalArgumentException("Error: no se puede colocar un número menor o mayor de 1 a 10.");
+            throw new IllegalArgumentException("Error en campo por persona : No se puede colocar un número menor o mayor de 1 a 10.");
         }
         this.porPersona = porPersona;
     }
@@ -36,13 +36,13 @@ public class OficinaPrivada extends ContratoEspacio implements FacturableMensual
     //Validamos que no se coloque letras dentro del texto
     public void setPorPersonaDesdeTexto(String textoPersonas) {
         if (textoPersonas == null || textoPersonas.trim().isEmpty()) {
-            throw new IllegalArgumentException("Error: no se puede escribir letras.");
+            throw new IllegalArgumentException("Error en campo por persona : No se puede escribir letras.");
         }
         try {
             int valor = Integer.parseInt(textoPersonas.trim());
             setPorPersona(valor);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Error: no se puede escribir letras.");
+            throw new IllegalArgumentException("Error en campo por persona : No se puede escribir letras.");
         }
     }
 
@@ -53,7 +53,7 @@ public class OficinaPrivada extends ContratoEspacio implements FacturableMensual
     //Validamos que los campos sean correctos
     public void setIncluidasAlMes(int incluidasAlMes) {
         if (incluidasAlMes < 0 || incluidasAlMes > 20) {
-            throw new IllegalArgumentException("Error: no se puede colocar un número menor o mayor de 0 a 20.");
+            throw new IllegalArgumentException("Error en campo Incluida al mes : No se puede colocar un número menor o mayor de 0 a 20.");
         }
         this.incluidasAlMes = incluidasAlMes;
     }
@@ -61,13 +61,13 @@ public class OficinaPrivada extends ContratoEspacio implements FacturableMensual
     //Validamos que no se coloque letras dentro del texto
     public void setIncluidasAlMesDesdeTexto(String textoHorasIncluidas) {
         if (textoHorasIncluidas == null || textoHorasIncluidas.trim().isEmpty()) {
-            throw new IllegalArgumentException("Error: no se puede escribir letras.");
+            throw new IllegalArgumentException("Error campo Incluida al mes : No se puede escribir letras.");
         }
         try {
             int valor = Integer.parseInt(textoHorasIncluidas.trim());
             setIncluidasAlMes(valor);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Error: no se puede escribir letras.");
+            throw new IllegalArgumentException("Error campo Incluida al mes : no se puede escribir letras.");
         }
     }
 
