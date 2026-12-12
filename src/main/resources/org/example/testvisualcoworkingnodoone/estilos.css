@@ -1,10 +1,10 @@
-/* Fondo general de las ventanas */
+/* Fondo y letra general de todas las ventanas */
 .root {
     -fx-background-color: #E0F4FF;
     -fx-font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* Campos de texto estilo píldora */
+/* Cajas de texto (buscador y campos del formulario) */
 .text-field {
     -fx-background-color: #F8FCFF;
     -fx-border-color: #29B6F6;
@@ -16,12 +16,13 @@
     -fx-padding: 6 15 6 15;
 }
 
+/* Borde de la caja de texto cuando haces clic para escribir */
 .text-field:focused {
     -fx-border-color: #0277BD;
     -fx-border-width: 2;
 }
 
-/* Selector de fecha (DatePicker) */
+/* Selector de fecha (Fecha de inicio) */
 .date-picker {
     -fx-background-color: #F8FCFF;
     -fx-border-color: #29B6F6;
@@ -30,6 +31,7 @@
     -fx-background-radius: 20;
 }
 
+/* Texto interno del selector de fecha */
 .date-picker > .text-field {
     -fx-background-color: transparent;
     -fx-border-width: 0;
@@ -37,17 +39,19 @@
     -fx-prompt-text-fill: #64B5F6;
 }
 
+/* Botón del calendario en el selector de fecha */
 .date-picker > .arrow-button {
     -fx-background-color: #B3E5FC;
     -fx-background-radius: 0 20 20 0;
     -fx-cursor: hand;
 }
 
+/* Botón del calendario al pasar el mouse */
 .date-picker > .arrow-button:hover {
     -fx-background-color: #81D4FA;
 }
 
-/* Tarjetas desplegables (TitledPane: Elección de detalle y Estimación de hora) */
+/* Barra superior de los paneles desplegables (Elección de detalle y Estimación de hora) */
 .titled-pane > .title {
     -fx-background-color: #B3E5FC;
     -fx-border-color: #29B6F6;
@@ -57,22 +61,25 @@
     -fx-padding: 6 12 6 12;
 }
 
+/* Texto del título de los paneles desplegables */
 .titled-pane > .title > .text {
     -fx-fill: #0A2540;
     -fx-font-weight: bold;
 }
 
+/* Fondo interno de los paneles desplegables */
 .titled-pane > .content {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
 }
 
-/* RadioButtons y CheckBoxes (cajitas y círculos en celeste en vez de gris) */
+/* Texto de botones redondos (RadioButton) y casillas (CheckBox) */
 .radio-button, .check-box {
     -fx-text-fill: #0D47A1;
     -fx-cursor: hand;
 }
 
+/* Círculo de los RadioButton */
 .radio-button .radio {
     -fx-background-color: #F8FCFF;
     -fx-border-color: #29B6F6;
@@ -81,10 +88,12 @@
     -fx-border-radius: 50%;
 }
 
+/* Punto azul cuando un RadioButton está marcado */
 .radio-button:selected .radio .dot {
     -fx-background-color: #0D47A1;
 }
 
+/* Cuadro de los CheckBox */
 .check-box .box {
     -fx-background-color: #F8FCFF;
     -fx-border-color: #29B6F6;
@@ -93,11 +102,12 @@
     -fx-border-radius: 5;
 }
 
+/* Ticket azul cuando un CheckBox está marcado */
 .check-box:selected .mark {
     -fx-background-color: #0D47A1;
 }
 
-/* Tabla principal (TableView) */
+/* Marco y fondo general de la tabla principal */
 .table-view {
     -fx-background-color: #B3E5FC;
     -fx-border-color: #29B6F6;
@@ -106,10 +116,12 @@
     -fx-background-radius: 15;
 }
 
+/* Fondo detrás de los encabezados de columna */
 .table-view .column-header-background {
     -fx-background-color: transparent;
 }
 
+/* Caja de cada encabezado de columna (Id, Tipo, Cliente, Estado, Precio) */
 .table-view .column-header {
     -fx-background-color: #F8FCFF;
     -fx-border-color: #B3E5FC;
@@ -117,17 +129,13 @@
     -fx-border-radius: 10;
 }
 
+/* Texto de los encabezados de columna */
 .table-view .column-header .label {
     -fx-text-fill: #0A2540;
     -fx-font-weight: bold;
 }
 
-.table-row-cell:selected {
-    -fx-background-color: #4FC3F7;
-    -fx-text-background-color: #0A2540;
-}
-
-/* Clases reutilizables para botones */
+/* Botones principales (Agregar, Editar, Guardar, Cancelar) */
 .btn-primario {
     -fx-background-color: #B3E5FC;
     -fx-border-color: #0288D1;
@@ -140,10 +148,12 @@
     -fx-cursor: hand;
 }
 
+/* Botones principales al pasar el mouse */
 .btn-primario:hover {
     -fx-background-color: #81D4FA;
 }
 
+/* Botón de acción fuerte (Eliminar) */
 .btn-critico {
     -fx-background-color: #0277BD;
     -fx-border-color: #29B6F6;
@@ -156,11 +166,67 @@
     -fx-cursor: hand;
 }
 
+/* Botón Eliminar al pasar el mouse */
 .btn-critico:hover {
     -fx-background-color: #01579B;
 }
 
-/* Visualización clara cuando un campo se bloquea por tipo de espacio o estado */
+/* Campos, casillas y opciones cuando están bloqueados (deshabilitados) */
 .text-field:disabled, .check-box:disabled, .radio-button:disabled {
     -fx-opacity: 0.45;
+}
+
+/* Color de fila en la tabla para estado SOLICITADO */
+.table-view .table-row-cell.fila-solicitado,
+.table-view .table-row-cell.fila-solicitado:odd,
+.table-view .table-row-cell.fila-solicitado:even {
+    -fx-background-color: #F4FAFF;
+}
+
+/* Color de fila en la tabla para estado VIGENTE */
+.table-view .table-row-cell.fila-vigente,
+.table-view .table-row-cell.fila-vigente:odd,
+.table-view .table-row-cell.fila-vigente:even {
+    -fx-background-color: #DDF3E0;
+}
+
+/* Color de fila en la tabla para estado EN RENOVACION */
+.table-view .table-row-cell.fila-en-renovacion,
+.table-view .table-row-cell.fila-en-renovacion:odd,
+.table-view .table-row-cell.fila-en-renovacion:even {
+    -fx-background-color: #FFF3CD;
+}
+
+/* Color de fila en la tabla para estado TERMINADO */
+.table-view .table-row-cell.fila-terminado,
+.table-view .table-row-cell.fila-terminado:odd,
+.table-view .table-row-cell.fila-terminado:even {
+    -fx-background-color: #78909C;
+}
+
+/* Texto oscuro y fondo transparente en celdas de SOLICITADO, VIGENTE y EN RENOVACION */
+.table-view .table-row-cell.fila-solicitado .table-cell,
+.table-view .table-row-cell.fila-vigente .table-cell,
+.table-view .table-row-cell.fila-en-renovacion .table-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0A2540;
+}
+
+/* Texto blanco en celdas de TERMINADO para que se lea sobre el fondo oscuro */
+.table-view .table-row-cell.fila-terminado .table-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Color de fondo cuando haces clic sobre una fila de la tabla */
+.table-view .table-row-cell:selected,
+.table-view .table-row-cell:selected:odd,
+.table-view .table-row-cell:selected:even {
+    -fx-background-color: #4FC3F7;
+}
+
+/* Texto en negrita cuando una fila está seleccionada */
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: #0A2540;
+    -fx-font-weight: bold;
 }

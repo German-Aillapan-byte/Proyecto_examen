@@ -12,11 +12,11 @@
    <children>
       <TableView fx:id="tblVista" layoutX="26.0" layoutY="60.0" prefHeight="376.0" prefWidth="594.0" style="-fx-background-color: #A8E0FF; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;">
          <columns>
-            <TableColumn fx:id="colId" prefWidth="96.0" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-control-inner-background: rgba(255, 255, 255, 0.90); -fx-control-inner-background-alt: rgba(224, 244, 255, 0.65); -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;" text="Id" />
-            <TableColumn fx:id="colTipoOficina" prefWidth="133.0" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-control-inner-background: rgba(255, 255, 255, 0.90); -fx-control-inner-background-alt: rgba(224, 244, 255, 0.65); -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;" text="Tipo de oficina" />
-            <TableColumn fx:id="colCliente" prefWidth="129.0" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-control-inner-background: rgba(255, 255, 255, 0.90); -fx-control-inner-background-alt: rgba(224, 244, 255, 0.65); -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;" text="Cliente" />
-            <TableColumn fx:id="colEstado" prefWidth="110.0" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-control-inner-background: rgba(255, 255, 255, 0.90); -fx-control-inner-background-alt: rgba(224, 244, 255, 0.65); -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;" text="Estado" />
-            <TableColumn fx:id="colPrecioTtoal" prefWidth="122.0" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-control-inner-background: rgba(255, 255, 255, 0.90); -fx-control-inner-background-alt: rgba(224, 244, 255, 0.65); -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;" text="Precio total" />
+            <TableColumn fx:id="colId" prefWidth="96.0" text="Id" />
+            <TableColumn fx:id="colTipoOficina" prefWidth="133.0" text="Tipo de oficina" />
+            <TableColumn fx:id="colCliente" prefWidth="129.0" text="Cliente" />
+            <TableColumn fx:id="colEstado" prefWidth="110.0" text="Estado" />
+            <TableColumn fx:id="colPrecioTtoal" prefWidth="122.0" text="Precio total" />
          </columns>
       </TableView>
 

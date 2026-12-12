@@ -80,6 +80,7 @@ public class ControlMain {
     @FXML
     public void initialize() {
         configurarColumnas();
+        configurarEstilosFilas();
         tblVista.setItems(listaFiltrada);
         configurarBuscador();
         cargarTabla();
@@ -261,6 +262,32 @@ public class ControlMain {
                 // 4. Por defecto (letras), busca en nombre/razón social o correo
                 return nombre.contains(busqueda) || correo.contains(busqueda);
             });
+        });
+    }
+
+    //Para cumplir la regla cada fila tendra un cambio de color usando css para destavar cada estado diferente del momento
+
+    private void configurarEstilosFilas() {
+        tblVista.setRowFactory(tv -> new TableRow<>() {
+            @Override
+            protected void updateItem(ContratoEspacio item, boolean empty) {
+                super.updateItem(item, empty);
+                getStyleClass().removeAll(
+                        "fila-solicitado",
+                        "fila-vigente",
+                        "fila-en-renovacion",
+                        "fila-terminado"
+                );
+
+                if (!empty && item != null && item.getEstadoContrato() != null) {
+                    switch (item.getEstadoContrato()) {
+                        case SOLICITADO -> getStyleClass().add("fila-solicitado");
+                        case VIGENTE -> getStyleClass().add("fila-vigente");
+                        case EN_RENOVACION -> getStyleClass().add("fila-en-renovacion");
+                        case TERMINADO -> getStyleClass().add("fila-terminado");
+                    }
+                }
+            }
         });
     }
 }
