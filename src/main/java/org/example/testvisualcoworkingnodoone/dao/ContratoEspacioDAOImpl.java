@@ -18,6 +18,9 @@ public class ContratoEspacioDAOImpl implements ContratoEspacioDAO {
 
     private static final String SQL_BUSCAR_ESTADO = "SELECT estado_contrato FROM contrato_espacio WHERE id_contrato = ?";
 
+    private static final String SQL_CONTAR_ACTIVOS_POR_TIPO =
+            "SELECT COUNT(*) FROM contrato_espacio WHERE tipo = ? AND estado_contrato <> 'TERMINADO'";
+
     private static final String SQL_INSERTAR_CLIENTE = "INSERT INTO cliente (rut_cliente, nombre, correo) VALUES (?, ?, ?)";
 
     private static final String SQL_ACTUALIZAR_CLIENTE = "UPDATE cliente SET rut_cliente = ?, nombre = ?, correo = ? WHERE id_cliente = ?";
@@ -62,7 +65,8 @@ public class ContratoEspacioDAOImpl implements ContratoEspacioDAO {
             conexion.setAutoCommit(false);
 
             try {
-                // 1. Insertamos el cliente con su RUT si aún no tiene id_cliente generado en MySQL
+                verificarCapacidadDisponible(conexion, contrato);
+
                 if (contrato.getCliente().getId_cliente() <= 0) {
                     try (PreparedStatement psCliente = conexion.prepareStatement(
                             SQL_INSERTAR_CLIENTE, Statement.RETURN_GENERATED_KEYS)) {
@@ -81,7 +85,6 @@ public class ContratoEspacioDAOImpl implements ContratoEspacioDAO {
                     }
                 }
 
-                // 2. Insertamos el contrato ya enlazado con el id_cliente real
                 try (PreparedStatement consulta = conexion.prepareStatement(SQL_INSERTAR)) {
                     completarParametrosComunes(consulta, contrato);
                     consulta.setString(13, contrato.getIdContrato());
@@ -165,6 +168,44 @@ public class ContratoEspacioDAOImpl implements ContratoEspacioDAO {
                 String estadoActual = rs.getString("estado_contrato");
                 if ("TERMINADO".equals(estadoActual)) {
                     throw new PersistenciaException("Regla R1: Un contrato en estado TERMINADO no puede ser modificado ni eliminado.");
+                }
+            }
+        }
+    }
+
+    private void verificarCapacidadDisponible(Connection conexion, ContratoEspacio contrato)
+            throws SQLException, PersistenciaException {
+        String tipo;
+        int maximo;
+        String nombreTipo;
+
+        if (contrato instanceof PuestoFlexible) {
+            tipo = "F";
+            maximo = 50;
+            nombreTipo = "Puesto flexible";
+        } else if (contrato instanceof OficinaPrivada) {
+            tipo = "O";
+            maximo = 8;
+            nombreTipo = "Oficina privada";
+        } else if (contrato instanceof SalaReunion) {
+            tipo = "S";
+            maximo = 20;
+            nombreTipo = "Sala de reuniones";
+        } else {
+            throw new PersistenciaException("Tipo de contrato desconocido.");
+        }
+
+        try (PreparedStatement consulta = conexion.prepareStatement(SQL_CONTAR_ACTIVOS_POR_TIPO)) {
+            consulta.setString(1, tipo);
+            try (ResultSet rs = consulta.executeQuery()) {
+                if (rs.next()) {
+                    int activos = rs.getInt(1);
+                    if (activos >= maximo) {
+                        throw new PersistenciaException(
+                                "Regla R3: Cupo máximo alcanzado para " + nombreTipo
+                                        + " (" + maximo + " contratos activos permitidos)."
+                        );
+                    }
                 }
             }
         }
